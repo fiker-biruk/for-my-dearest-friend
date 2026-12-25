@@ -112,6 +112,10 @@
                 inset 0 -3px 6px rgba(102, 76, 36, 0.35);
         }
 
+        /* Hide the tab bar scrollbar; swiping still works */
+        nav[aria-label="Diary Tabs"] { scrollbar-width: none; }
+        nav[aria-label="Diary Tabs"]::-webkit-scrollbar { display: none; }
+
         /* Active navigation tab pill */
         .nav-tab {
             transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
