@@ -1,40 +1,889 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>For Biruk — A Vintage Friendship Diary</title>
-
-    <!-- Facebook / Instagram Link Preview -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="For Biruk — A Vintage Friendship Diary">
     <meta property="og:description" content="A little diary made just for u.">
     <meta property="og:url" content="https://fiker-biruk.github.io/for-my-dearest-friend/">
-
-    <!-- Preview Image -->
     <meta property="og:image" content="https://fiker-biruk.github.io/for-my-dearest-friend/preview.jpg">
     <meta property="og:image:secure_url" content="https://fiker-biruk.github.io/for-my-dearest-friend/preview.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="A picture of two friends">
-
-    <!-- Twitter / X Preview -->
+    <meta property="og:image:alt" content="A photo of two friends with a playful sparkle and puppy-face filter.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="For Biruk — A Vintage Friendship Diary">
     <meta name="twitter:description" content="A little diary made just for u.">
     <meta name="twitter:image" content="https://fiker-biruk.github.io/for-my-dearest-friend/preview.jpg">
-
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Playfair Display, Caveat, Dancing Script & Lora -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['Caveat', 'cursive'],
+                        fancy: ['Dancing Script', 'cursive'],
+                        display: ['Playfair Display', 'Georgia', 'serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        babyblue: {
+                            light: '#C5DCF2',
+                            DEFAULT: '#A7C7E7',
+                            deep: '#6C9AC4',
+                            pale: '#EDF4FB',
+                        },
+                        parchment: {
+                            DEFAULT: '#FAF6F0',
+                            paper: '#FFFDF9',
+                            warm: '#F2EBD9',
+                        },
+                        ink: '#3A4754',
+                        slate: '#687A8A',
+                        gold: {
+                            DEFAULT: '#D4B483',
+                            dark: '#B8935B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Soft vintage cream parchment background */
+        body {
+            background-color: #FAF6F0;
+            background-image:
+                radial-gradient(rgba(108, 154, 196, 0.09) 1px, transparent 0),
+                radial-gradient(rgba(212, 180, 131, 0.07) 1px, transparent 0);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            color: #3A4754;
+        }
 
-    <!-- Keep the rest of your existing CSS and JavaScript below -->
+        /* Soft baby-blue clothbound diary cover card */
+        .diary-cover {
+            background: linear-gradient(145deg, #E8F1FA 0%, #D2E4F5 45%, #B9D5EE 100%);
+            box-shadow:
+                inset 14px 0 28px rgba(58, 71, 84, 0.08),
+                inset -2px 0 6px rgba(255, 255, 255, 0.6),
+                0 24px 48px -16px rgba(58, 71, 84, 0.16);
+            border: 1px solid rgba(108, 154, 196, 0.35);
+        }
+
+        /* Ruled notebook paper look for letters */
+        .lined-paper {
+            background-color: #FFFDF9;
+            background-image: linear-gradient(rgba(167, 199, 231, 0.28) 1px, transparent 1px);
+            background-size: 100% 2.1rem;
+            line-height: 2.1rem;
+        }
+
+        /* Delicate washi-tape strips */
+        .washi-tape {
+            background: rgba(255, 253, 249, 0.78);
+            border-left: 1px dashed rgba(108, 154, 196, 0.25);
+            border-right: 1px dashed rgba(108, 154, 196, 0.25);
+            box-shadow: 0 2px 6px rgba(58, 71, 84, 0.08);
+            backdrop-filter: blur(2px);
+        }
+        .washi-tape-blue {
+            background: rgba(167, 199, 231, 0.45);
+            border-left: 1px dashed rgba(255, 255, 255, 0.65);
+            border-right: 1px dashed rgba(255, 255, 255, 0.65);
+            box-shadow: 0 2px 5px rgba(58, 71, 84, 0.08);
+        }
+
+        /* Vintage wax seal */
+        .wax-seal {
+            background: radial-gradient(circle at 32% 32%, #E5CBA1, #D4B483 58%, #B28E56 100%);
+            box-shadow:
+                0 4px 10px rgba(58, 71, 84, 0.22),
+                inset 0 2px 4px rgba(255, 255, 255, 0.45),
+                inset 0 -3px 6px rgba(102, 76, 36, 0.35);
+        }
+
+        /* Active navigation tab pill */
+        .nav-tab {
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+        .nav-tab.active {
+            background-color: #EDF4FB;
+            color: #3A4754;
+            border-color: #6C9AC4;
+            font-weight: 600;
+        }
+
+        /* Polaroid hover lift */
+        .polaroid-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .polaroid-card:hover {
+            transform: rotate(0deg) translateY(-6px) scale(1.02) !important;
+            box-shadow: 0 18px 32px -12px rgba(58, 71, 84, 0.22);
+            z-index: 20;
+        }
+
+        /* Floating gentle dust/petal motes */
+        @keyframes drift {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.4; }
+            50% { transform: translateY(-14px) rotate(10deg); opacity: 0.8; }
+            100% { transform: translateY(0px) rotate(0deg); opacity: 0.4; }
+        }
+        .petal-drift {
+            animation: drift 7s ease-in-out infinite;
+        }
+
+        /* Smooth confetti / heart burst */
+        @keyframes popFloat {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.6) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+            }
+        }
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: popFloat 1.2s ease-out forwards;
+        }
+
+        /* Letter fold/unfold transition */
+        .letter-body {
+            transition: max-height 0.55s ease, opacity 0.45s ease;
+            overflow: hidden;
+        }
+
+        /* Envelope reveal modal animation */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.35s ease-out forwards;
+        }
+
+        /* Tab panel fade-in animation */
+        .tab-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .tab-panel.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Print styles for keepsake export */
+        @media print {
+            .letter-body { max-height: none !important; opacity: 1 !important; }
+            .no-print { display: none !important; }
+            body { background: #FFFDF9; }
+            .tab-panel { display: block !important; opacity: 1 !important; transform: none !important; }
+            .polaroid-card { break-inside: avoid; }
+        }
+    </style>
 </head>
+<body class="font-serif antialiased selection:bg-babyblue-light selection:text-ink overflow-x-hidden min-h-screen">
+
+    <!-- Clean Vintage Navigation Bar -->
+    <header class="no-print sticky top-0 z-40 bg-parchment/90 backdrop-blur-md border-b border-babyblue/45 py-3 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center justify-between">
+                <button type="button" data-tab="cover" class="flex items-center gap-2.5 group shrink-0">
+                    <span class="w-8 h-8 rounded-full wax-seal flex items-center justify-center text-white font-fancy font-bold text-base">
+                        B
+                    </span>
+                    <span class="font-script text-2xl font-bold text-ink group-hover:text-babyblue-deep transition-colors">
+                        For Biruk
+                    </span>
+                </button>
+                <button type="button" id="headerSurpriseBtn" class="sm:hidden inline-flex shrink-0 text-xs font-serif italic bg-parchment-paper hover:bg-babyblue-light text-ink border border-babyblue px-3 py-1.5 rounded-full shadow-sm">
+                    ✨ Surprise
+                </button>
+            </div>
+
+            <nav class="flex items-center gap-1.5 overflow-x-auto text-xs sm:text-sm text-ink/80 pb-1 sm:pb-0" aria-label="Diary Tabs">
+                <button type="button" data-tab="cover" class="nav-tab active px-3.5 py-1.5 rounded-full border border-transparent hover:border-babyblue/50 whitespace-nowrap italic">Cover</button>
+                <button type="button" data-tab="letter" class="nav-tab px-3.5 py-1.5 rounded-full border border-transparent hover:border-babyblue/50 whitespace-nowrap italic">Letter</button>
+                <button type="button" data-tab="story" class="nav-tab px-3.5 py-1.5 rounded-full border border-transparent hover:border-babyblue/50 whitespace-nowrap italic">Our Story</button>
+                <button type="button" data-tab="scrapbook" class="nav-tab px-3.5 py-1.5 rounded-full border border-transparent hover:border-babyblue/50 whitespace-nowrap italic">Scrapbook</button>
+                <button type="button" data-tab="appreciation" class="nav-tab px-3.5 py-1.5 rounded-full border border-transparent hover:border-babyblue/50 whitespace-nowrap italic">Appreciation</button>
+                <button type="button" data-tab="openwhen" class="nav-tab px-3.5 py-1.5 rounded-full border border-transparent hover:border-babyblue/50 whitespace-nowrap italic">Open When</button>
+            </nav>
+
+            <button type="button" id="headerSurpriseBtnDesktop" class="hidden sm:inline-flex shrink-0 text-xs font-serif italic bg-parchment-paper hover:bg-babyblue-light text-ink border border-babyblue px-4 py-1.5 rounded-full shadow-sm transition-all active:scale-95">
+                ✨ Surprise Me
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Diary Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- 1. Cover / Hero Tab -->
+        <section id="tab-cover" class="tab-panel active relative py-4 sm:py-8">
+            <div class="pointer-events-none absolute top-6 left-4 text-babyblue-deep/30 petal-drift hidden sm:block">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9.5 6 4 8.5 4 13a8 8 0 0 0 16 0c0-4.5-5.5-7-8-11z"/></svg>
+            </div>
+            <div class="pointer-events-none absolute bottom-6 right-4 text-gold/45 petal-drift hidden sm:block" style="animation-delay: 2s;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="diary-cover relative rounded-3xl p-8 sm:p-14 text-center">
+                    <div class="absolute top-0 bottom-0 left-5 sm:left-8 w-px border-l border-dashed border-ink/15"></div>
+
+                    <div class="w-12 h-12 rounded-full wax-seal mx-auto flex items-center justify-center text-white font-fancy font-bold text-xl mb-5">
+                        B
+                    </div>
+
+                    <p class="uppercase tracking-[0.22em] text-[10px] sm:text-xs font-medium text-babyblue-deep mb-2">
+                        A Vintage Friendship Diary
+                    </p>
+
+                    <h1 class="font-display text-4xl sm:text-6xl font-bold text-ink mb-4 tracking-tight">
+                        For Biruk
+                    </h1>
+
+                    <div class="w-16 h-px bg-gold/70 mx-auto mb-6"></div>
+
+                    <p class="font-script text-2xl sm:text-3xl text-ink leading-snug max-w-xl mx-auto mb-8">
+                        “U are the best thing that happened in my life like I can’t even imagine how it would feel if you aren’t in my life.”
+                    </p>
+
+                    <button type="button" data-tab="letter" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-babyblue-deep hover:bg-ink text-white font-serif italic text-base shadow-md transition-all active:scale-95">
+                        <span>Open Diary</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Heartfelt Letter Tab -->
+        <section id="tab-letter" class="tab-panel">
+            <div class="text-center mb-10">
+                <span class="font-script text-2xl text-babyblue-deep">Page One</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink mt-1">A Letter From the Heart</h2>
+                <div class="w-16 h-px border-t border-dashed border-babyblue-deep/60 mx-auto mt-4"></div>
+            </div>
+
+            <div class="relative max-w-3xl mx-auto">
+                <div class="washi-tape-blue w-24 h-6 absolute -top-3 left-6 -rotate-6 rounded-sm z-10"></div>
+                <div class="washi-tape w-24 h-6 absolute -top-3 right-6 rotate-6 rounded-sm z-10"></div>
+
+                <article class="lined-paper relative rounded-2xl border border-babyblue/60 shadow-lg p-6 sm:p-10 md:p-12">
+                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                        <p class="font-script text-2xl sm:text-3xl text-babyblue-deep font-bold">Dearest Biruk,</p>
+                        <div class="w-16 h-16 rounded-full border-2 border-dashed border-babyblue-deep/50 flex flex-col items-center justify-center text-[9px] uppercase tracking-widest text-slate -rotate-12 bg-babyblue-pale/50">
+                            <span>Special</span>
+                            <span class="font-bold text-ink">For You</span>
+                            <span>Keep Safe</span>
+                        </div>
+                    </div>
+
+
+                    <p class="text-base sm:text-lg text-ink font-medium italic mb-5 bg-babyblue-pale/75 px-4 py-2.5 rounded-lg border-l-4 border-babyblue-deep">
+                        “U are the best thing that happened in my life like I can’t even imagine how it would feel if you aren’t in my life.”
+                    </p>
+
+                    <div id="letterBody" class="letter-body space-y-5 text-ink/90 text-base sm:text-[17px]" style="max-height: 0; opacity: 0;">
+                        <p>
+                            I wanted to make something quiet, gentle, and entirely yours—a little corner of the world that you can come back to whenever you need a reminder of how deeply cherished you are.
+                        </p>
+                        <p>
+                            Thank you for being the kind of friend who makes ordinary days feel soft and unforgettable. Thank you for listening without judgment, for laughing with me until everything feels lighter, and for simply existing as your wonderful, genuine self.
+                        </p>
+                        <p>
+                            No matter where life takes us or how busy the seasons get, please know that your friendship is one of the rarest gifts I have ever been given. I am endlessly grateful that our paths crossed.
+                        </p>
+                        <div class="pt-4 text-right">
+                            <p class="font-script text-2xl sm:text-3xl text-ink font-bold">Always yours in friendship,</p>
+                            <p class="text-sm italic text-slate mt-1">With all my love &amp; gratitude</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-dashed border-babyblue/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-full wax-seal flex items-center justify-center text-white font-fancy text-xl font-bold">
+                                B
+                            </div>
+                            <span class="text-xs italic text-slate">Sealed with gratitude • Keepsake Note</span>
+                        </div>
+                        <button type="button" id="toggleLetterBtn" class="no-print text-sm font-serif italic px-5 py-2 rounded-full border border-babyblue bg-babyblue-pale/70 hover:bg-babyblue-light text-ink transition-all active:scale-95">
+                            Open my heart ♥
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Page Navigation -->
+            <div class="no-print flex items-center justify-between max-w-3xl mx-auto mt-10 pt-6 border-t border-dashed border-babyblue/50">
+                <button type="button" data-tab="cover" class="text-sm italic text-slate hover:text-ink px-4 py-2 rounded-full border border-babyblue/60 bg-parchment-paper">← Cover</button>
+                <button type="button" data-tab="story" class="text-sm italic text-ink hover:bg-babyblue-light px-5 py-2 rounded-full border border-babyblue bg-babyblue-pale">Next: Our Story →</button>
+            </div>
+        </section>
+
+        <!-- 3. Our Story Tab -->
+        <section id="tab-story" class="tab-panel">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-script text-2xl text-babyblue-deep">Diary Chapters</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink mt-1">Our Story</h2>
+                <div class="w-16 h-px border-t border-dashed border-babyblue-deep/60 mx-auto mt-4"></div>
+            </div>
+
+            <div class="relative max-w-3xl mx-auto space-y-10">
+                <div class="hidden sm:block absolute left-6 top-4 bottom-4 w-px border-l-2 border-dashed border-babyblue/70"></div>
+
+                <!-- Chapter I -->
+                <article class="relative sm:pl-16">
+                    <div class="hidden sm:flex absolute left-2 top-8 w-8 h-8 rounded-full wax-seal items-center justify-center text-white font-fancy text-sm font-bold z-10">I</div>
+                    <div class="relative bg-parchment-paper rounded-2xl border border-babyblue/55 shadow-md p-6 sm:p-8 -rotate-[0.4deg]">
+                        <div class="washi-tape-blue w-24 h-6 absolute -top-3 left-8 -rotate-2 rounded-sm"></div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                            <h3 class="font-script text-3xl font-bold text-ink">Chapter I: The Very Beginning</h3>
+                            <span class="text-xs italic text-babyblue-deep bg-babyblue-pale px-3 py-1 rounded-full border border-babyblue/40">Young Kids • Church Days</span>
+                        </div>
+                        <p class="text-ink/90 text-sm sm:text-base leading-relaxed">
+                            Ur story started back when we were young kids I know I told u everything but why not write it down. So my first impression of you was that u lowkey looked like my cousin Ena it was cute I ain’t gonna lie. Then I remember u disappeared with my brother and it scared the shit out of me like it was my first ever church hangout and Babi disappeared out of nowhere. TBH I did blame u a little but deep down I know it wasn’t ur fault. Then I started coming to church more often and imma be honest, every time I came I was looking forward to seeing u there. I am not going to repeat the subway surfers story🥹 (cuz u know it) the summer came and u actually didn’t come most of the time and I remember u were going to take meron then abba said u didn’t learn enough so u will take it next year. I was actually happy cuz I thought it was fate that made us take meron together. Then I guess covid happened and the day I got ur account I was really happy.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Chapter II -->
+                <article class="relative sm:pl-16">
+                    <div class="hidden sm:flex absolute left-2 top-8 w-8 h-8 rounded-full wax-seal items-center justify-center text-white font-fancy text-sm font-bold z-10">II</div>
+                    <div class="relative bg-babyblue-pale/75 rounded-2xl border border-babyblue/55 shadow-md p-6 sm:p-8 rotate-[0.4deg]">
+                        <div class="washi-tape w-24 h-6 absolute -top-3 right-8 rotate-2 rounded-sm"></div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                            <h3 class="font-script text-3xl font-bold text-ink">Chapter II: 9th Grade &amp; Showing Up</h3>
+                            <span class="text-xs italic text-slate bg-parchment-paper px-3 py-1 rounded-full border border-babyblue/40">9th Grade</span>
+                        </div>
+                        <p class="text-ink/90 text-sm sm:text-base leading-relaxed">
+                            Then we started hanging out at church more often. Then 9th grade happened. U and aklicia started talking, we started hanging out outside of church. Then my dad died, I knew we weren’t that close but I was looking forward to telling u how I felt Idk why I did it but I ain’t gonna lie talking to you felt really good I swear. U came to my house just to cheer me up and I swear that’s the time I knew for sure that you are a friend that I don’t ever wanna lose. Do u remember when u and aklicia started dating, me and u got into a fight and we weren’t talking. The reason behind it was I was actually scared of losing you if u guys broke up. Cuz I thought I have to side with her and u would never want a friend like me. But if I am honest I regret the day I rolled my eyes at you.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Chapter III -->
+                <article class="relative sm:pl-16">
+                    <div class="hidden sm:flex absolute left-2 top-8 w-8 h-8 rounded-full wax-seal items-center justify-center text-white font-fancy text-sm font-bold z-10">III</div>
+                    <div class="relative bg-parchment-warm/65 rounded-2xl border border-gold/45 shadow-md p-6 sm:p-8 -rotate-[0.4deg]">
+                        <div class="washi-tape-blue w-24 h-6 absolute -top-3 left-10 rotate-1 rounded-sm"></div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                            <h3 class="font-script text-3xl font-bold text-ink">Chapter III: 10th &amp; 11th Grade</h3>
+                            <span class="text-xs italic text-babyblue-deep bg-parchment-paper px-3 py-1 rounded-full border border-babyblue/40">The Library &amp; Late Nights</span>
+                        </div>
+                        <p class="text-ink/90 text-sm sm:text-base leading-relaxed">
+                            The 10th grade was actually fun for the most part , hanging out at the library was fun . Then the biggest rollercoaster happened in grade 11 . The time I actually wanted to die u were the reason that stopped me from harming myself . Like it wasn’t for u by now I meant be dead I swear. u stayed up all night cuz I told u I was feeling down . No one has done that to me . Our long hour calls have actually healed me from the shits I have been suffering from.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Final Note -->
+                <article class="relative sm:pl-16">
+                    <div class="hidden sm:flex absolute left-2 top-8 w-8 h-8 rounded-full wax-seal items-center justify-center text-white text-sm z-10">♥</div>
+                    <div class="relative lined-paper rounded-2xl border-2 border-babyblue/70 shadow-lg p-6 sm:p-9">
+                        <div class="washi-tape w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2 -rotate-1 rounded-sm"></div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                            <h3 class="font-script text-3xl font-bold text-babyblue-deep">Final Note: What You Mean to Me</h3>
+                            <span class="text-xs italic text-slate">Always &amp; Forever</span>
+                        </div>
+                        <p class="text-ink text-base sm:text-[17px] italic leading-relaxed">
+                            U are every girl’s wish (I know it will boost ur ego😭 but what can I do) like u have an amazing personality, voice, looks 😭 but above all u have an amazing soul that’s what makes u different from other boys. Like I swear having u is like a big blessing. I hope u know that. Calling you my best friend would be an insult to how much u actually mean to me.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Page Navigation -->
+            <div class="no-print flex items-center justify-between max-w-3xl mx-auto mt-10 pt-6 border-t border-dashed border-babyblue/50">
+                <button type="button" data-tab="letter" class="text-sm italic text-slate hover:text-ink px-4 py-2 rounded-full border border-babyblue/60 bg-parchment-paper">← Letter</button>
+                <button type="button" data-tab="scrapbook" class="text-sm italic text-ink hover:bg-babyblue-light px-5 py-2 rounded-full border border-babyblue bg-babyblue-pale">Next: Scrapbook →</button>
+            </div>
+        </section>
+
+        <!-- 4. Scrapbook (Polaroid Gallery Tab) -->
+        <section id="tab-scrapbook" class="tab-panel">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-script text-2xl text-babyblue-deep">Page Three</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink mt-1">Our Polaroid Scrapbook</h2>
+                    <p class="text-sm sm:text-base text-slate italic mt-1">
+                        Our favorite pictures together.
+                    </p>
+                </div>
+            </div>
+
+            <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10"></div>
+
+            <!-- Page Navigation -->
+            <div class="no-print flex items-center justify-between mt-12 pt-6 border-t border-dashed border-babyblue/50">
+                <button type="button" data-tab="story" class="text-sm italic text-slate hover:text-ink px-4 py-2 rounded-full border border-babyblue/60 bg-parchment-paper">← Our Story</button>
+                <button type="button" data-tab="appreciation" class="text-sm italic text-ink hover:bg-babyblue-light px-5 py-2 rounded-full border border-babyblue bg-babyblue-pale">Next: Appreciation →</button>
+            </div>
+        </section>
+
+        <!-- 5. Appreciation Notes Tab -->
+        <section id="tab-appreciation" class="tab-panel">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-script text-2xl text-babyblue-deep">Page Four</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink mt-1">Reasons You’re Irreplaceable</h2>
+                    <p class="text-sm sm:text-base text-slate italic mt-1">Little pinned notes of appreciation—saved right inside this diary.</p>
+                </div>
+            </div>
+
+            <div id="notesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Page Navigation -->
+            <div class="no-print flex items-center justify-between mt-12 pt-6 border-t border-dashed border-babyblue/50">
+                <button type="button" data-tab="scrapbook" class="text-sm italic text-slate hover:text-ink px-4 py-2 rounded-full border border-babyblue/60 bg-parchment-paper">← Scrapbook</button>
+                <button type="button" data-tab="openwhen" class="text-sm italic text-ink hover:bg-babyblue-light px-5 py-2 rounded-full border border-babyblue bg-babyblue-pale">Next: Open When →</button>
+            </div>
+        </section>
+
+        <!-- 6. Open When Envelopes Tab -->
+        <section id="tab-openwhen" class="tab-panel">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="font-script text-2xl text-babyblue-deep">Page Five</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink mt-1">“Open When…” Envelopes</h2>
+                <p class="text-sm sm:text-base text-slate italic mt-2">
+                    Tap any envelope below to break the wax seal and read a little surprise message written just for you.
+                </p>
+            </div>
+
+            <div id="envelopeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8"></div>
+
+            <div class="text-center mt-10 no-print">
+                <button type="button" id="footerSurpriseBtn" class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gold hover:bg-gold-dark text-white font-serif italic text-sm sm:text-base shadow-md transition-all active:scale-95">
+                    <span>✨ Sprinkle a Little Kindness</span>
+                </button>
+            </div>
+
+            <!-- Page Navigation -->
+            <div class="no-print flex items-center justify-between mt-12 pt-6 border-t border-dashed border-babyblue/50">
+                <button type="button" data-tab="appreciation" class="text-sm italic text-slate hover:text-ink px-4 py-2 rounded-full border border-babyblue/60 bg-parchment-paper">← Appreciation</button>
+                <button type="button" data-tab="cover" class="text-sm italic text-ink hover:bg-babyblue-light px-5 py-2 rounded-full border border-babyblue bg-babyblue-pale">Back to Cover ↺</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Vintage Diary Footer -->
+    <footer class="mt-12 border-t border-dashed border-babyblue/70 bg-parchment-paper/80 py-10 px-4">
+        <div class="max-w-4xl mx-auto text-center space-y-4">
+            <div class="w-10 h-10 rounded-full wax-seal mx-auto flex items-center justify-center text-white font-fancy font-bold text-lg">
+                B
+            </div>
+            <p class="font-script text-3xl text-ink">Always grateful for you, Biruk.</p>
+            <p class="text-xs italic text-slate">
+                Keep this page close.
+            </p>
+            <div class="no-print flex flex-wrap items-center justify-center gap-4 pt-3">
+                <button type="button" id="printBtn" class="text-xs px-4 py-2 rounded-full border border-babyblue text-slate hover:text-ink hover:bg-babyblue-pale transition-colors">
+                    Print / Save as PDF
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal: "Open When..." Surprise Letter Reveal -->
+    <div id="envelopeModal" role="dialog" aria-modal="true" aria-labelledby="envModalTitle" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/45 backdrop-blur-sm">
+        <div class="lined-paper rounded-2xl max-w-lg w-full p-8 border-2 border-babyblue shadow-2xl animate-fade-up relative text-center">
+            <button type="button" id="closeEnvModalBtn" aria-label="Close envelope" class="absolute top-4 right-4 text-slate hover:text-ink p-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div class="w-12 h-12 rounded-full wax-seal mx-auto flex items-center justify-center text-white text-lg mb-4">
+                ♥
+            </div>
+            <p class="uppercase tracking-widest text-[11px] text-babyblue-deep font-semibold mb-1">A Little Surprise For Biruk</p>
+            <h3 id="envModalTitle" class="font-script text-3xl text-ink font-bold mb-5"></h3>
+            <p id="envModalMessage" class="text-base sm:text-lg italic text-ink/90 leading-relaxed mb-8"></p>
+            <button type="button" id="tuckEnvBtn" class="px-6 py-2 rounded-full bg-babyblue-deep hover:bg-ink text-white text-sm italic shadow-sm transition-all">
+                Tuck Back Inside
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="no-print fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-ink text-parchment-paper px-5 py-3 rounded-2xl shadow-xl border border-gold/40 text-sm italic max-w-xs">
+        <span class="text-gold text-base">✿</span>
+        <span id="toastText">Saved to your diary!</span>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Seed Data ---
+            const DEFAULT_NOTES = [
+                {
+                    id: 1,
+                    title: "The Way You Listen",
+                    text: "You never just wait for your turn to talk. You listen with your whole heart and somehow always know the exact comforting thing to say.",
+                    tilt: "-rotate-1"
+                },
+                {
+                    id: 2,
+                    title: "Ordinary Days Made Magic",
+                    text: "Even the simplest afternoon feels like a favorite memory as long as you're there to laugh through it with me.",
+                    tilt: "rotate-1"
+                },
+                {
+                    id: 3,
+                    title: "Your Genuine Kindness",
+                    text: "You carry a rare softness and warmth that makes everyone around you feel safe, valued, and truly seen.",
+                    tilt: "-rotate-2"
+                },
+                {
+                    id: 4,
+                    title: "Your Unforgettable Laugh",
+                    text: "No matter how heavy a day has been, hearing you laugh instantly resets my mood and reminds me of what matters most.",
+                    tilt: "rotate-2"
+                },
+                {
+                    id: 5,
+                    title: "Constant Through Every Season",
+                    text: "Through highs, lows, and everything in between, having you in my corner is the biggest blessing I could ever ask for.",
+                    tilt: "-rotate-1"
+                },
+                {
+                    id: 6,
+                    title: "Just Being You",
+                    text: "You don't have to try to be extraordinary—just being Biruk is more than enough to brighten an entire life.",
+                    tilt: "rotate-1"
+                }
+            ];
+
+            const DEFAULT_POLAROIDS = [
+                {
+                    id: 1,
+                    caption: "Where it all started",
+                    hint: "Kid photo in the blue plaid shirt",
+                    date: "Childhood",
+                    image: "polaroid-1.jpg",
+                    tilt: "-rotate-2"
+                },
+                {
+                    id: 2,
+                    caption: "Forever my favorite person",
+                    hint: "White traditional dress & sunglasses",
+                    date: "Add date here",
+                    image: "polaroid-2.jpg",
+                    tilt: "rotate-1"
+                },
+                {
+                    id: 3,
+                    caption: "Looking sharp (try not to let it boost your ego)",
+                    hint: "Black suit with bouquet",
+                    date: "Add date here",
+                    image: "polaroid-3.jpg",
+                    tilt: "-rotate-1"
+                },
+                {
+                    id: 4,
+                    caption: "Core memory captured",
+                    hint: "Digital camera throwback",
+                    date: "Digital camera throwback",
+                    image: "polaroid-4.jpg",
+                    tilt: "rotate-2"
+                },
+                {
+                    id: 5,
+                    caption: "Always making me laugh",
+                    hint: "Goofing around at dusk",
+                    date: "Add date here",
+                    image: "polaroid-5.jpg",
+                    tilt: "-rotate-2"
+                },
+                {
+                    id: 6,
+                    caption: "The sweetest memories",
+                    hint: "Cute filter selfie",
+                    date: "Add date here",
+                    image: "polaroid-6.jpg",
+                    tilt: "rotate-1"
+                }
+            ];
+
+            const ENVELOPES = [
+                {
+                    id: 1,
+                    label: "Open when you miss me",
+                    message: "Remember how our long hour calls actually healed me? Anytime you miss talking for hours—or just want to laugh about nothing like we did at the library in 10th grade—call me. I'm always here for you."
+                },
+                {
+                    id: 2,
+                    label: "Open when you need a reminder of how amazing you are",
+                    message: "Okay fine, I know this will boost your ego😭 but what can I do? You're every girl's wish—amazing personality, voice, looks, and above all an amazing soul that makes you different from other boys. Calling you my best friend would be an insult to how much u actually mean to me."
+                },
+                {
+                    id: 3,
+                    label: "Open when you're having a rough day",
+                    message: "Take a deep breath and remember how many times you've been my safe place. You stayed up all night for me when I was hurting—so please let me be that comfort for you right now. Tomorrow is going to be softer, Biruk. I promise."
+                },
+                {
+                    id: 4,
+                    label: "Open when you want to laugh about our childhood",
+                    message: "From me thinking you lowkey looked like my cousin Ena, to you disappearing with my brother Babi at our first church hangout, to the subway surfers story🥹—we really have come so far, and I wouldn't trade a single memory with you."
+                }
+            ];
+
+            const COMPLIMENTS = [
+                "Biruk, you make the world softer just by being in it.",
+                "Reminder: you are deeply appreciated today and always.",
+                "Your friendship is the best chapter in this diary.",
+                "I'm endlessly grateful that life led me to you, Biruk.",
+                "You deserve every gentle, joyful thing this world has to offer."
+            ];
+
+            // --- Safe Storage Helpers ---
+            function loadFromStorage(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (err) {
+                    return fallback;
+                }
+            }
+
+            let notes = loadFromStorage('biruk_notes', [...DEFAULT_NOTES]);
+            let polaroids = loadFromStorage('biruk_polaroids', [...DEFAULT_POLAROIDS]);
+
+            function saveState() {
+                try {
+                    localStorage.setItem('biruk_notes', JSON.stringify(notes));
+                    localStorage.setItem('biruk_polaroids', JSON.stringify(polaroids));
+                } catch (err) {
+                    showToast('Diary updated! (Storage is limited in preview mode.)');
+                }
+            }
+
+            // --- Helper: Escape HTML ---
+            function escapeHTML(str) {
+                const div = document.createElement('div');
+                div.textContent = str == null ? '' : String(str);
+                return div.innerHTML;
+            }
+
+            // --- Toast Notification Helper ---
+            let toastTimer;
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                const toastText = document.getElementById('toastText');
+                if (!toast || !toastText) return;
+                toastText.textContent = message;
+                toast.classList.remove('hidden');
+                toast.classList.add('flex');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex');
+                }, 3200);
+            }
+
+            // --- Tab Switching Logic ---
+            const navTabs = document.querySelectorAll('.nav-tab');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+            const tabTriggers = document.querySelectorAll('[data-tab]');
+
+            function switchTab(tabName) {
+                const targetPanel = document.getElementById(`tab-${tabName}`);
+                if (!targetPanel) return;
+
+                tabPanels.forEach(panel => panel.classList.remove('active'));
+                targetPanel.classList.add('active');
+
+                navTabs.forEach(btn => {
+                    if (btn.getAttribute('data-tab') === tabName) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+
+                if (tabName === 'letter') setLetter(false);
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            tabTriggers.forEach(el => {
+                el.addEventListener('click', () => {
+                    const tabName = el.getAttribute('data-tab');
+                    if (tabName) switchTab(tabName);
+                });
+            });
+
+            // --- Render Appreciation Notes ---
+            function renderNotes() {
+                const grid = document.getElementById('notesGrid');
+                if (!grid) return;
+                const palette = ['bg-babyblue-pale/90', 'bg-parchment-paper', 'bg-parchment-warm/70'];
+                grid.innerHTML = notes.map((note, idx) => {
+                    const bgClass = palette[idx % palette.length];
+                    return `
+                        <div class="${bgClass} relative rounded-xl p-6 pt-8 border border-babyblue/50 shadow-md ${note.tilt || ''} hover:rotate-0 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                            <div class="washi-tape w-20 h-6 absolute -top-3 left-1/2 -translate-x-1/2 rounded-sm"></div>
+                            <div>
+                                <h3 class="font-script text-2xl font-bold text-ink mb-2">${escapeHTML(note.title)}</h3>
+                                <p class="text-sm text-ink/85 italic leading-relaxed">“${escapeHTML(note.text)}”</p>
+                            </div>
+                            <div class="mt-5 pt-3 border-t border-dashed border-babyblue/40 flex items-center justify-between text-xs text-slate">
+                                <span>Note #${idx + 1}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // --- Render Polaroid Scrapbook with Canvas Image Compression ---
+            function renderPolaroids() {
+                const grid = document.getElementById('polaroidGrid');
+                if (!grid) return;
+                grid.innerHTML = polaroids.map(pol => `
+                    <div class="polaroid-card relative bg-parchment-paper p-3.5 pb-6 rounded-sm shadow-lg border border-parchment-warm ${pol.tilt || 'rotate-0'}">
+                        <div class="washi-tape-blue w-20 h-6 absolute -top-3 left-1/2 -translate-x-1/2 -rotate-2 rounded-sm z-10"></div>
+
+                        <div class="relative aspect-square w-full bg-babyblue-pale/70 border border-dashed border-babyblue-deep/40 overflow-hidden flex flex-col items-center justify-center px-4 text-center">
+                            ${pol.image
+                                ? `<img src="${pol.image}" alt="${escapeHTML(pol.caption)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                   <div style="display:none;" class="flex-col items-center justify-center px-3 text-center">
+                                       <svg class="w-10 h-10 text-babyblue-deep/55 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                           <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/>
+                                       </svg>
+                                       <span class="font-script text-xl text-slate leading-tight">${escapeHTML(pol.hint || 'Reserved for our photo')}</span>
+                                   </div>`
+                                : `
+                                    <svg class="w-10 h-10 text-babyblue-deep/55 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/>
+                                    </svg>
+                                    <span class="font-script text-xl text-slate leading-tight">${escapeHTML(pol.hint || 'Reserved for our photo')}</span>
+                                `
+                            }
+                        </div>
+
+                        <div class="mt-4 text-center space-y-1 px-1">
+                            <p class="font-script text-2xl text-ink leading-tight">${escapeHTML(pol.caption)}</p>
+                            ${pol.date === 'Add date here' ? '' : `<p class="text-xs italic text-slate">${escapeHTML(pol.date)}</p>`}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // --- Render "Open When..." Envelopes ---
+            function renderEnvelopes() {
+                const grid = document.getElementById('envelopeGrid');
+                if (!grid) return;
+                grid.innerHTML = ENVELOPES.map(env => `
+                    <button type="button" data-open-env="${env.id}" class="group relative bg-parchment-paper rounded-2xl border border-babyblue/60 p-8 text-center shadow-md hover:shadow-xl hover:bg-babyblue-pale/60 transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+                        <div class="w-12 h-12 rounded-full wax-seal mx-auto flex items-center justify-center text-white font-fancy text-xl font-bold mb-4 group-hover:scale-110 transition-transform">
+                            ♥
+                        </div>
+                        <p class="uppercase tracking-[0.18em] text-[10px] text-slate mb-1">Tap to break the seal</p>
+                        <h3 class="font-script text-2xl sm:text-3xl font-bold text-ink">${escapeHTML(env.label)}</h3>
+                    </button>
+                `).join('');
+
+                grid.querySelectorAll('[data-open-env]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = Number(btn.getAttribute('data-open-env'));
+                        const env = ENVELOPES.find(e => e.id === id);
+                        if (!env) return;
+                        document.getElementById('envModalTitle').textContent = env.label;
+                        document.getElementById('envModalMessage').textContent = env.message;
+                        const m = document.getElementById('envelopeModal');
+                        m.classList.remove('hidden');
+                        m.classList.add('flex');
+                    });
+                });
+            }
+
+            // --- Fold / Unfold Letter ---
+            let letterOpen = false;
+            const toggleLetterBtn = document.getElementById('toggleLetterBtn');
+            const letterBody = document.getElementById('letterBody');
+            function setLetter(open) {
+                letterOpen = open;
+                letterBody.style.maxHeight = open ? `${letterBody.scrollHeight + 48}px` : '0px';
+                letterBody.style.opacity = open ? '1' : '0';
+                toggleLetterBtn.textContent = open ? 'Fold it back gently' : 'Open my heart ♥';
+            }
+            toggleLetterBtn.addEventListener('click', () => setLetter(!letterOpen));
+
+            // --- Envelope Modal Close Logic ---
+            const envModal = document.getElementById('envelopeModal');
+            function closeEnvModal() {
+                envModal.classList.add('hidden');
+                envModal.classList.remove('flex');
+            }
+            document.getElementById('closeEnvModalBtn').addEventListener('click', closeEnvModal);
+            document.getElementById('tuckEnvBtn').addEventListener('click', closeEnvModal);
+            envModal.addEventListener('click', (e) => {
+                if (e.target === envModal) closeEnvModal();
+            });
+
+            // --- Escape Key Closes Active Modal ---
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                if (envModal && !envModal.classList.contains('hidden')) closeEnvModal();
+            });
+
+            // --- Surprise Heart/Sparkle Burst ---
+            function triggerSurpriseBurst(event) {
+                const symbols = ['♥', '✿', '✨', '♡'];
+                const colors = ['#6C9AC4', '#A7C7E7', '#D4B483', '#3A4754'];
+                const originX = (event && event.clientX) ? event.clientX : window.innerWidth / 2;
+                const originY = (event && event.clientY) ? event.clientY : window.innerHeight / 2;
+
+                for (let i = 0; i < 16; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'burst-particle text-xl';
+                    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    el.style.left = `${originX}px`;
+                    el.style.top = `${originY}px`;
+                    const tx = (Math.random() - 0.5) * 220;
+                    const ty = -80 - Math.random() * 140;
+                    const rot = (Math.random() - 0.5) * 180;
+                    el.style.setProperty('--tx', `${tx}px`);
+                    el.style.setProperty('--ty', `${ty}px`);
+                    el.style.setProperty('--rot', `${rot}deg`);
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 1250);
+                }
+
+                const msg = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+                showToast(msg);
+            }
+            document.getElementById('headerSurpriseBtn').addEventListener('click', triggerSurpriseBurst);
+            const desktopSurpriseBtn = document.getElementById('headerSurpriseBtnDesktop');
+            if (desktopSurpriseBtn) desktopSurpriseBtn.addEventListener('click', triggerSurpriseBurst);
+            document.getElementById('footerSurpriseBtn').addEventListener('click', triggerSurpriseBurst);
+
+            // --- Footer Print ---
+            document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+            // --- Initial Render ---
+            renderNotes();
+            renderPolaroids();
+            renderEnvelopes();
+        });
+    </script>
+</body>
+</html>
